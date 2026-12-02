@@ -49,8 +49,9 @@ Make the CI green again.
 ## CI Health History
 
 [A GitHub workflow](.github/workflows/reliability_report.yml) is run every day
-to produce reliability reports of the `node-test-pull-request` CI and post
-it to [the issue tracker](https://github.com/nodejs/reliability/issues).
+to produce reliability reports of the `node-test-pull-request` CI and commit
+them under [`reports/`](reports/) on `main` (one file per day,
+`reports/YYYY-MM-DD.md`).
 
 ## Protocols in improving CI reliability
 
@@ -76,9 +77,9 @@ issue. But it should still leave a summary in the actions page.
   it. In the report of a JS test, check out the pull requests that it
   fails and see if there is a connection. If the pull requests appear to
   be unrelated, it is more likely that the test is a flake.
-4. Search the historical reliability reports with the name of the test in
-  the reliability issue tracker, and see how long the flake has been showing
-  up. Gather information from the historical reports, and
+4. Search [`reports/`](reports/) (or git history of that directory) with the
+  name of the test and see how long the flake has been showing up. Gather
+  information from the historical reports, and
   [open an issue](https://github.com/nodejs/node/issues/new?assignees=&labels=flaky-test&projects=&template=4-report-a-flaky-test.yml)
   in the Node.js issue tracker to track the flake.
 
